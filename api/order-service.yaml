@@ -243,3 +243,37 @@ components:
         application/problem+json:
           schema:
             $ref: '#/components/schemas/ProblemDetails'
+
+    OrderPaidEvent:
+      type: object
+      required: [eventId, eventType, schemaVersion, occurredAt, payload]
+      properties:
+        eventId: { type: string, format: uuid }
+        eventType: { const: order.paid }
+        schemaVersion: { type: integer, const: 1 }
+        occurredAt: { type: string, format: date-time }
+        payload:
+          type: object
+          required: [orderId, reservationId, deliveryAddress, deliverySlotId, items]
+          properties:
+            orderId: { type: string, format: uuid }
+            reservationId: { type: string, format: uuid }
+            deliveryAddress: { type: string }
+            deliverySlotId: { type: string, format: uuid }
+            items: { type: array, items: { $ref: '#/components/schemas/OrderItemRequest' } }
+
+    OrderCancelledEvent:
+      type: object
+      required: [eventId, eventType, schemaVersion, occurredAt, payload]
+      properties:
+        eventId: { type: string, format: uuid }
+        eventType: { const: order.cancelled }
+        schemaVersion: { type: integer, const: 1 }
+        occurredAt: { type: string, format: date-time }
+        payload:
+          type: object
+          required: [orderId, reservationId, reason]
+          properties:
+            orderId: { type: string, format: uuid }
+            reservationId: { type: string, format: uuid }
+            reason: { type: string }

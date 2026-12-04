@@ -115,3 +115,17 @@ components:
         title: { type: string }
         status: { type: integer }
         detail: { type: string }
+
+    StockDepletedEvent:
+      type: object
+      required: [eventId, eventType, schemaVersion, occurredAt, payload]
+      properties:
+        eventId: { type: string, format: uuid }
+        eventType: { const: inventory.stock-depleted }
+        schemaVersion: { type: integer, const: 1 }
+        occurredAt: { type: string, format: date-time }
+        payload:
+          type: object
+          required: [productId]
+          properties:
+            productId: { type: string, format: uuid }

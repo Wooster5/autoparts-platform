@@ -112,3 +112,56 @@ components:
         externalPaymentId: { type: string, format: uuid }
         status: { type: string, enum: [SUCCESS, DECLINED] }
         amount: { type: number }
+
+    PaymentSucceededEvent:
+      type: object
+      required: [eventId, eventType, schemaVersion, occurredAt, payload]
+      properties:
+        eventId: { type: string, format: uuid }
+        eventType: { const: payment.succeeded }
+        schemaVersion: { type: integer, const: 1 }
+        occurredAt: { type: string, format: date-time }
+        payload:
+          type: object
+          required: [paymentId, orderId, amount, currency]
+          properties:
+            paymentId: { type: string, format: uuid }
+            orderId: { type: string, format: uuid }
+            amount: { type: number }
+            currency: { type: string }
+
+    PaymentFailedEvent:
+      type: object
+      required: [eventId, eventType, schemaVersion, occurredAt, payload]
+      properties:
+        eventId: { type: string, format: uuid }
+        eventType: { const: payment.failed }
+        schemaVersion: { type: integer, const: 1 }
+        occurredAt: { type: string, format: date-time }
+        payload:
+          type: object
+          required: [paymentId, orderId, amount, currency, reason]
+          properties:
+            paymentId: { type: string, format: uuid }
+            orderId: { type: string, format: uuid }
+            amount: { type: number }
+            currency: { type: string }
+            reason: { type: string }
+
+    PaymentRefundedEvent:
+      type: object
+      required: [eventId, eventType, schemaVersion, occurredAt, payload]
+      properties:
+        eventId: { type: string, format: uuid }
+        eventType: { const: payment.refunded }
+        schemaVersion: { type: integer, const: 1 }
+        occurredAt: { type: string, format: date-time }
+        payload:
+          type: object
+          required: [paymentId, orderId, amount, currency, reason]
+          properties:
+            paymentId: { type: string, format: uuid }
+            orderId: { type: string, format: uuid }
+            amount: { type: number }
+            currency: { type: string }
+            reason: { type: string }

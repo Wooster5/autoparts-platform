@@ -31,6 +31,24 @@ paths:
               schema:
                 $ref: '#/components/schemas/ProductPage'
 
+  /api/v1/products/{id}:
+    get:
+      summary: Получить карточку товара
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Карточка товара
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductItem'
+        '404':
+          description: Товар не найден
+
   /internal/v1/products/{id}:
     get:
       summary: Получить снапшот цен и статуса товара (внутренний)

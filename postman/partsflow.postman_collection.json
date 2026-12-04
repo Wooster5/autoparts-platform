@@ -1,0 +1,302 @@
+{
+  "info": {
+    "name": "PartsFlow — лабораторная работа №4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "paymentUrl",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Каталог",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/catalog/api/v1/products?query=P85020",
+        "header": []
+      }
+    },
+    {
+      "name": "Успешная оплата",
+      "item": [
+        {
+          "name": "Создать заказ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders/api/v1/orders",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deliveryAddress\": \"Москва, Тверская, 12\",\n  \"deliverySlotId\": \"a7c29e1e-45fa-4a57-8e6d-21e33b5c8911\",\n  \"items\": [\n    {\n      \"productId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n      \"quantity\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);",
+                  "const order = pm.response.json();",
+                  "pm.collectionVariables.set('orderId', order.orderId);",
+                  "pm.collectionVariables.set('paymentUrl', order.paymentUrl);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Подтвердить оплату",
+          "request": {
+            "method": "POST",
+            "url": "{{paymentUrl}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SUCCESS\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Проверить заказ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders/api/v1/orders/{{orderId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.expect(pm.response.json().status).to.eql('PAID');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Проверить отправление",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/delivery/api/v1/shipments/{{orderId}}/track",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.expect(pm.response.json().status).to.eql('CREATED');"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Отказ оплаты",
+      "item": [
+        {
+          "name": "Создать заказ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders/api/v1/orders",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deliveryAddress\": \"Москва, Тверская, 12\",\n  \"deliverySlotId\": \"a7c29e1e-45fa-4a57-8e6d-21e33b5c8911\",\n  \"items\": [\n    {\n      \"productId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n      \"quantity\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);",
+                  "const order = pm.response.json();",
+                  "pm.collectionVariables.set('orderId', order.orderId);",
+                  "pm.collectionVariables.set('paymentUrl', order.paymentUrl);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Отклонить оплату",
+          "request": {
+            "method": "POST",
+            "url": "{{paymentUrl}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"DECLINED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Проверить заказ",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/orders/api/v1/orders/{{orderId}}",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(200);",
+                  "pm.expect(pm.response.json().status).to.eql('CANCELLED');"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Проверить отправление",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/delivery/api/v1/shipments/{{orderId}}/track",
+            "header": []
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(404);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Повторно зарезервировать 3 детали",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/orders/api/v1/orders",
+            "header": [
+              {
+                "key": "Idempotency-Key",
+                "value": "{{$guid}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deliveryAddress\": \"Москва, Тверская, 12\",\n  \"deliverySlotId\": \"a7c29e1e-45fa-4a57-8e6d-21e33b5c8911\",\n  \"items\": [\n    {\n      \"productId\": \"3fa85f64-5717-4562-b3fc-2c963f66afa6\",\n      \"quantity\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.response.to.have.status(201);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
