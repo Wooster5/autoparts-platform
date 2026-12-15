@@ -1,0 +1,8 @@
+test_catalog_hides_depleted_product (test_services.ServiceTests.test_catalog_hides_depleted_product) ... ok
+test_delivery_quote (test_services.ServiceTests.test_delivery_quote) ... FAIL
+test_inventory_replay_and_release (test_services.ServiceTests.test_inventory_replay_and_release) ... ok
+FAIL: test_delivery_quote (test_services.ServiceTests.test_delivery_quote)
+    self.assertEqual(quote["cost"], 351)
+AssertionError: 350.0 != 351
+Ran 3 tests in 0.125s
+FAILED (failures=1)

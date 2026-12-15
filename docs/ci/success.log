@@ -1,0 +1,15 @@
+test_timeout_and_late_payment_refund (test_partsflow.ExpiryTests.test_timeout_and_late_payment_refund) ... ok
+test_concurrent_orders_cannot_oversell (test_partsflow.IntegrationTests.test_concurrent_orders_cannot_oversell) ... ok
+test_create_payment_error_releases_reservation (test_partsflow.IntegrationTests.test_create_payment_error_releases_reservation) ... payment-service: внутренняя ошибка
+ok
+test_declined_payment_releases_reservation (test_partsflow.IntegrationTests.test_declined_payment_releases_reservation) ... ok
+test_depletion_hides_catalog_item (test_partsflow.IntegrationTests.test_depletion_hides_catalog_item) ... ok
+test_invalid_key_signature_and_internal_route (test_partsflow.IntegrationTests.test_invalid_key_signature_and_internal_route) ... ok
+test_success_and_duplicates (test_partsflow.IntegrationTests.test_success_and_duplicates) ... ok
+test_idempotency_replay_and_conflict (test_partsflow.UnitTests.test_idempotency_replay_and_conflict) ... ok
+test_quantity_aggregation (test_partsflow.UnitTests.test_quantity_aggregation) ... ok
+test_catalog_hides_depleted_product (test_services.ServiceTests.test_catalog_hides_depleted_product) ... ok
+test_delivery_quote (test_services.ServiceTests.test_delivery_quote) ... ok
+test_inventory_replay_and_release (test_services.ServiceTests.test_inventory_replay_and_release) ... ok
+Ran 12 tests in 4.568s
+OK

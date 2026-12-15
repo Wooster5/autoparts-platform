@@ -323,3 +323,20 @@ Unit-тесты проверяют агрегацию одинаковых по�
 3. **[api/order-service.yaml](api/order-service.yaml)** — создание и отслеживание заказов клиентом, внутреннее управление статусами и схемы событий `order.paid` / `order.cancelled`.
 4. **[api/payment-service.yaml](api/payment-service.yaml)** — создание платежей, прием банковских вебхуков, проведение возвратов и схемы событий оплаты.
 5. **[api/delivery-service.yaml](api/delivery-service.yaml)** — синхронный расчет стоимости доставки и клиентский трекинг статуса курьера.
+
+## Лабораторная работа №5. CI/CD для PartsFlow
+
+[![PartsFlow CI/CD](https://github.com/Wooster5/autoparts-platform/actions/workflows/cicd.yml/badge.svg?branch=lab5)](https://github.com/Wooster5/autoparts-platform/actions/workflows/cicd.yml)
+
+[Запуски GitHub Actions](https://github.com/Wooster5/autoparts-platform/actions/workflows/cicd.yml) · [Отчёт и логи](docs/cicd.md) · [Конфигурация](.github/workflows/cicd.yml)
+
+При push в `lab5` или `main` и при открытии или обновлении PR в `main` GitHub Actions устанавливает зависимости, компилирует Python-код и запускает модульные и интеграционные тесты. Затем три параллельных задания собирают и запускают Docker-образы каталога, склада и доставки. После успешных проверок при push в `lab5` или `main` пайплайн публикует проверенный образ каталога в GHCR с тегом коммита.
+
+Для локальной проверки из корня проекта в Bash с Python 3.11 и Docker выполните команды ниже.
+
+```bash
+python -m pip install -r requirements.txt
+python -m compileall -q services mocks
+python -m unittest discover -s tests -v
+for service in catalog inventory delivery; do bash scripts/container.sh "$service" || break; done
+```
