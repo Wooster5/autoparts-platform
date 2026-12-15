@@ -28,7 +28,24 @@
 docker pull ghcr.io/wooster5/partsflow-catalog:<SHA>
 ```
 
-## Демонстрация обработки ошибок
+## Результаты GitHub Actions за 15 декабря 2026 года
+
+[Успешный запуск](https://github.com/Wooster5/autoparts-platform/actions/runs/49489851521) · [Отказ при ошибке теста](https://github.com/Wooster5/autoparts-platform/actions/runs/49489968864) · [Выдержки из журналов GitHub Actions](ci/actions.log)
+
+| Коммит | Тесты | Docker | GHCR |
+| --- | --- | --- | --- |
+| `6d6a5f0` | 12 из 12 прошли | Три образа собраны, все три запроса /health вернули HTTP 200 | [Образ каталога опубликован](https://github.com/Wooster5/autoparts-platform/actions/runs/49489851521/job/152353908790) |
+| `449bf2e` | [Один из 12 не прошёл](https://github.com/Wooster5/autoparts-platform/actions/runs/49489968864/job/152353971776) | Пропущено | Пропущено |
+
+В демонстрационном коммите тест ожидал цену 351 при фактической цене 350. Команда unittest вернула код 1. GitHub Actions пропустил package и publish, поэтому ошибочная версия не попала в реестр. В текущей версии тест снова ожидает 350.
+
+Проверенный образ первого запуска можно получить по неизменяемому идентификатору.
+
+```bash
+docker pull ghcr.io/wooster5/partsflow-catalog@sha256:995397010c8f9a53fccd723d990f56b612b659807e28bd72c563a1c14ed73daa
+```
+
+## Локальная демонстрация обработки ошибок
 
 [Успешный локальный прогон](ci/success.log) содержит результаты 12 тестов. Сообщение об ошибке платежа появляется в сценарии с имитацией сбоя банка. Тест проверяет освобождение резерва и завершается успешно.
 

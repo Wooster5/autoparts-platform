@@ -340,3 +340,5 @@ python -m compileall -q services mocks
 python -m unittest discover -s tests -v
 for service in catalog inventory delivery; do bash scripts/container.sh "$service" || break; done
 ```
+
+[Успешный запуск](https://github.com/Wooster5/autoparts-platform/actions/runs/49489851521) · [Отказ при ошибке теста](https://github.com/Wooster5/autoparts-platform/actions/runs/49489968864) · [Выдержки из журналов GitHub Actions](docs/ci/actions.log)
