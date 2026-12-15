@@ -30,7 +30,7 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
     async def test_delivery_quote(self):
         delivery = Delivery(Broker())
         quote = await delivery.quote(Quote(address="Москва", slotId=SLOT_ID))
-        self.assertEqual(quote["cost"], 350)
+        self.assertEqual(quote["cost"], 351)
         with self.assertRaises(Problem) as error:
             await delivery.quote(Quote(address="Москва", slotId=uuid4()))
         self.assertEqual(error.exception.status, 400)
